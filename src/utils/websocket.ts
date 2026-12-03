@@ -1,5 +1,4 @@
 import type { Middleware } from '@reduxjs/toolkit';
-import type { AppDispatch, RootState } from '@services/store';
 
 export type TWebSocketMessage = {
   success: boolean;
@@ -23,18 +22,36 @@ type TWebSocketActions = {
   onMessage: string;
 };
 
+type TActionWithPayload = {
+  type: string;
+  payload?: unknown;
+};
+
+function isActionWithPayload(action: unknown): action is TActionWithPayload {
+  return (
+    typeof action === 'object' &&
+    action !== null &&
+    'type' in action &&
+    typeof (action as TActionWithPayload).type === 'string'
+  );
+}
+
 export const createWebSocketMiddleware = <TMessage extends TWebSocketMessage>(
   actions: TWebSocketActions,
   config: TWebSocketConfig<TMessage>
-): Middleware<unknown, RootState, AppDispatch> => {
+): Middleware => {
   let socket: WebSocket | null = null;
   let url = '';
   let isConnected = false;
   let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   let disconnectTimeout: ReturnType<typeof setTimeout> | null = null;
 
-  return (store) => (next) => (action) => {
+  return (store) => (next) => (action: unknown) => {
     const { dispatch } = store;
+
+    if (!isActionWithPayload(action)) {
+      return next(action);
+    }
 
     const isConnectAction =
       typeof action.type === 'string' && action.type === actions.wsConnect;

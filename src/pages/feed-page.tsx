@@ -3,8 +3,6 @@ import { useEffect, useRef } from 'react';
 import { FeedStats } from '@components/feed-stats/feed-stats';
 import { OrderCard } from '@components/order-card/order-card';
 import { useAppDispatch, useAppSelector } from '@services/hooks';
-import { selectIngredientsStatus } from '@services/ingredients/ingredientsSlice';
-import { fetchIngredients } from '@services/ingredients/ingredientsThunks';
 import {
   selectAllOrders,
   wsConnect,
@@ -18,15 +16,7 @@ export const FeedPage = (): React.JSX.Element => {
   const dispatch = useAppDispatch();
   const orders = useAppSelector(selectAllOrders);
   // const feedState = useAppSelector((state) => state.ordersFeed);
-  const ingredientsStatus = useAppSelector(selectIngredientsStatus);
   const isConnectedRef = useRef(false);
-
-  // Load ingredients if not loaded
-  useEffect(() => {
-    if (ingredientsStatus === 'idle') {
-      dispatch(fetchIngredients());
-    }
-  }, [dispatch, ingredientsStatus]);
 
   useEffect(() => {
     // Only connect if not already connected

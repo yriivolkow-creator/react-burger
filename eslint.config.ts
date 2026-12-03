@@ -94,7 +94,12 @@ export default defineConfig(
       ],
       'css-modules/no-undef-class': 'error',
       'css-modules/no-unused-class': 'warn',
-      'import/no-unresolved': 'error',
+      'import/no-unresolved': [
+        'error',
+        {
+          caseSensitive: false,
+        },
+      ],
       'import/no-unused-modules': 'error',
       'import/order': 'off',
       'perfectionist/sort-imports': [
@@ -156,7 +161,7 @@ export default defineConfig(
       'import/resolver': {
         typescript: {
           alwaysTryTypes: true,
-          project: './tsconfig.json',
+          project: './tsconfig.app.json',
         },
       },
     },

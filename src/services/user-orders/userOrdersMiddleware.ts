@@ -1,7 +1,10 @@
 import { createWebSocketMiddleware } from '@utils/websocket';
 
 import {
+  onClose,
+  onError,
   onMessage,
+  onOpen,
   wsConnectUserOrders,
   wsConnectingUserOrders,
   wsDisconnectUserOrders,
@@ -10,7 +13,10 @@ import {
 import type { TOrdersResponse } from '@utils/types';
 
 const actions = {
+  onClose: onClose.type,
+  onError: onError.type,
   onMessage: onMessage.type,
+  onOpen: onOpen.type,
   wsConnect: wsConnectUserOrders.type,
   wsConnecting: wsConnectingUserOrders.type,
   wsDisconnect: wsDisconnectUserOrders.type,

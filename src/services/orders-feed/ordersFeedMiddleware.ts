@@ -1,11 +1,22 @@
 import { createWebSocketMiddleware } from '@utils/websocket';
 
-import { onMessage, wsConnect, wsConnecting, wsDisconnect } from './ordersFeedSlice';
+import {
+  onClose,
+  onError,
+  onMessage,
+  onOpen,
+  wsConnect,
+  wsConnecting,
+  wsDisconnect,
+} from './ordersFeedSlice';
 
 import type { TOrdersResponse } from '@utils/types';
 
 const actions = {
+  onClose: onClose.type,
+  onError: onError.type,
   onMessage: onMessage.type,
+  onOpen: onOpen.type,
   wsConnect: wsConnect.type,
   wsConnecting: wsConnecting.type,
   wsDisconnect: wsDisconnect.type,

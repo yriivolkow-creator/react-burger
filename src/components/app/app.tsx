@@ -14,7 +14,6 @@ import {
 } from '@pages/auth-pages';
 import { FeedPage } from '@pages/feed-page';
 import { HomePage } from '@pages/home-page';
-import { IngredientDetailsPage } from '@pages/ingredient-details-page';
 import { NotFoundPage } from '@pages/not-found-page';
 import { OrderPage } from '@pages/order-page';
 import { ProfileLayout, ProfileOrdersPage, ProfilePage } from '@pages/profile-pages';
@@ -34,7 +33,7 @@ type TLocationState = {
 };
 
 // Extract order id from pathname (e.g., /feed/6b0545308da1e6001b2ba7f7)
-function extractOrderIdFromPathname(pathname: string): string | null {
+function extractOrderIdFromPathname(pathname: string): string | undefined {
   const parts = pathname.split('/');
   // For /feed/:number, number is at index 2
   // For /profile/orders/:number, number is at index 3
@@ -44,7 +43,7 @@ function extractOrderIdFromPathname(pathname: string): string | null {
   if (parts[1] === 'profile' && parts[2] === 'orders' && parts[3]) {
     return parts[3];
   }
-  return null;
+  return undefined;
 }
 
 const AppRoutes = (): React.JSX.Element => {
@@ -56,7 +55,6 @@ const AppRoutes = (): React.JSX.Element => {
     <>
       <Routes location={backgroundLocation ?? location}>
         <Route path="/" element={<HomePage />} />
-        <Route path="/ingredients/:id" element={<IngredientDetailsPage />} />
         <Route element={<ProtectedRoute onlyUnauth />}>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
@@ -77,10 +75,24 @@ const AppRoutes = (): React.JSX.Element => {
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       {backgroundLocation && (
-        <>
-          <IngredientModal />
-          <OrderModal number={extractOrderIdFromPathname(location.pathname)} />
-        </>
+        <Routes>
+          <Route path="/ingredients/:id" element={<IngredientModal />} />
+          <Route
+            path="/feed/:number"
+            element={
+              <OrderModal number={extractOrderIdFromPathname(location.pathname)} />
+            }
+          />
+          <Route
+            path="/profile/orders/:number"
+            element={
+              <OrderModal
+                number={extractOrderIdFromPathname(location.pathname)}
+                isUserOrders
+              />
+            }
+          />
+        </Routes>
       )}
     </>
   );
