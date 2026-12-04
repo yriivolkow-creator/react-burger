@@ -14,6 +14,7 @@ import {
 } from '@pages/auth-pages';
 import { FeedPage } from '@pages/feed-page';
 import { HomePage } from '@pages/home-page';
+import { IngredientDetailsPage } from '@pages/ingredient-details-page';
 import { NotFoundPage } from '@pages/not-found-page';
 import { OrderPage } from '@pages/order-page';
 import { ProfileLayout, ProfileOrdersPage, ProfilePage } from '@pages/profile-pages';
@@ -71,6 +72,7 @@ const AppRoutes = (): React.JSX.Element => {
         </Route>
         <Route path="/feed" element={<FeedPage />} />
         <Route path="/feed/:number" element={<OrderPage />} />
+        <Route path="/ingredients/:id" element={<IngredientDetailsPage />} />
         <Route path="/profile/orders/:number" element={<OrderPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
