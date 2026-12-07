@@ -19,7 +19,7 @@ export default defineConfig({
     }),
     tsconfigPaths(),
   ],
-  base: '',
+  base: '/react-burger/',
   test: {
     exclude: ['**/node_modules/**', '**/e2e/**'],
     globals: true,
