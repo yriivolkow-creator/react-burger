@@ -21,6 +21,7 @@ export default defineConfig({
   ],
   base: '',
   test: {
+    exclude: ['**/node_modules/**', '**/e2e/**'],
     globals: true,
     environment: 'jsdom',
     setupFiles: ['./vitest-setup.ts'],
