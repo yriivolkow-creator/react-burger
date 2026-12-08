@@ -1,17 +1,7 @@
-import { closeOrderModal, orderSlice } from './orderSlice';
+import { closeOrderModal, initialState, orderSlice } from './orderSlice';
 import { createOrder } from './orderThunks';
 
-import type { TOrderState } from '@utils/types';
-
 describe('orderSlice', () => {
-  const initialState: TOrderState = {
-    currentRequestId: null,
-    error: null,
-    isModalOpen: false,
-    number: null,
-    status: 'idle',
-  };
-
   describe('initial state', () => {
     it('should return the initial state', () => {
       const result = orderSlice.reducer(undefined, { type: 'unknown' });
@@ -21,12 +11,11 @@ describe('orderSlice', () => {
 
   describe('reducers', () => {
     it('should handle closeOrderModal', () => {
-      const stateWithOrder: TOrderState = {
-        currentRequestId: null,
-        error: null,
+      const stateWithOrder = {
+        ...initialState,
         isModalOpen: true,
         number: 12345,
-        status: 'succeeded',
+        status: 'succeeded' as const,
       };
       const result = orderSlice.reducer(stateWithOrder, closeOrderModal());
       expect(result.isModalOpen).toBe(false);

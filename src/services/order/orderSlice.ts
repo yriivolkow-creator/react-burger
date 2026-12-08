@@ -5,7 +5,7 @@ import { createOrder } from '@services/order/orderThunks';
 import type { RootState } from '@services/store';
 import type { TOrderState } from '@utils/types';
 
-const initialState: TOrderState = {
+export const initialState: TOrderState = {
   currentRequestId: null,
   error: null,
   isModalOpen: false,

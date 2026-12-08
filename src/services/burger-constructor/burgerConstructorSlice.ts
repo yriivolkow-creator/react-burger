@@ -8,7 +8,7 @@ import type {
   TIngredient,
 } from '@utils/types';
 
-const initialState: TBurgerConstructorState = {
+export const initialState: TBurgerConstructorState = {
   bun: null,
   ingredients: [],
 };

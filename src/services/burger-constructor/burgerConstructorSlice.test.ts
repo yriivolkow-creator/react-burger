@@ -2,12 +2,13 @@ import {
   addIngredient,
   burgerConstructorSlice,
   clearConstructor,
+  initialState,
   moveIngredient,
   removeIngredient,
   setBun,
 } from './burgerConstructorSlice';
 
-import type { TBurgerConstructorState, TIngredient } from '@utils/types';
+import type { TIngredient } from '@utils/types';
 
 describe('burgerConstructorSlice', () => {
   const mockBun: TIngredient = {
@@ -52,11 +53,6 @@ describe('burgerConstructorSlice', () => {
     type: 'main',
   };
 
-  const initialState: TBurgerConstructorState = {
-    bun: null,
-    ingredients: [],
-  };
-
   describe('initial state', () => {
     it('should return the initial state', () => {
       const result = burgerConstructorSlice.reducer(undefined, { type: 'unknown' });
@@ -76,10 +72,7 @@ describe('burgerConstructorSlice', () => {
     });
 
     it('should replace existing bun', () => {
-      const stateWithBun: TBurgerConstructorState = {
-        ...initialState,
-        bun: mockBun,
-      };
+      const stateWithBun = { ...initialState, bun: mockBun };
       const newBun: TIngredient = { ...mockBun, _id: 'bun-2', name: 'New Bun' };
       const result = burgerConstructorSlice.reducer(stateWithBun, setBun(newBun));
       expect(result.bun).toEqual(newBun);
@@ -131,8 +124,8 @@ describe('burgerConstructorSlice', () => {
   });
 
   describe('removeIngredient', () => {
-    const stateWithIngredients: TBurgerConstructorState = {
-      bun: null,
+    const stateWithIngredients = {
+      ...initialState,
       ingredients: [
         { ...mockSauce, id: 'sauce-id-1' },
         { ...mockMain, id: 'main-id-1' },
@@ -158,8 +151,8 @@ describe('burgerConstructorSlice', () => {
   });
 
   describe('moveIngredient', () => {
-    const stateWithIngredients: TBurgerConstructorState = {
-      bun: null,
+    const stateWithIngredients = {
+      ...initialState,
       ingredients: [
         { ...mockSauce, id: 'id-1' },
         { ...mockMain, id: 'id-2' },
@@ -210,7 +203,7 @@ describe('burgerConstructorSlice', () => {
 
   describe('clearConstructor', () => {
     it('should clear all ingredients and bun', () => {
-      const stateWithData: TBurgerConstructorState = {
+      const stateWithData = {
         bun: mockBun,
         ingredients: [
           { ...mockSauce, id: 'sauce-id-1' },

@@ -1,4 +1,5 @@
 import {
+  initialState,
   onClose,
   onError,
   onMessage,
@@ -9,7 +10,7 @@ import {
   wsDisconnectUserOrders,
 } from './userOrdersSlice';
 
-import type { TOrder, TOrdersState, TOrdersResponse } from '@utils/types';
+import type { TOrder, TOrdersResponse } from '@utils/types';
 
 describe('userOrdersSlice', () => {
   const mockOrder: TOrder = {
@@ -22,14 +23,6 @@ describe('userOrdersSlice', () => {
     updatedAt: '2024-01-01T00:00:00.000Z',
   };
 
-  const initialState: TOrdersState = {
-    error: null,
-    orders: [],
-    status: 'idle',
-    total: 0,
-    totalToday: 0,
-  };
-
   describe('initial state', () => {
     it('should return the initial state', () => {
       const result = userOrdersSlice.reducer(undefined, { type: 'unknown' });
@@ -39,19 +32,16 @@ describe('userOrdersSlice', () => {
 
   describe('reducers', () => {
     it('should handle onOpen', () => {
-      const stateWithError: TOrdersState = {
-        ...initialState,
-        error: 'Some error',
-      };
+      const stateWithError = { ...initialState, error: 'Some error' };
       const result = userOrdersSlice.reducer(stateWithError, onOpen());
       expect(result.error).toBeNull();
     });
 
     it('should handle onClose', () => {
-      const connectedState: TOrdersState = {
+      const connectedState = {
         ...initialState,
         orders: [mockOrder],
-        status: 'succeeded',
+        status: 'succeeded' as const,
         total: 100,
         totalToday: 10,
       };
@@ -87,10 +77,10 @@ describe('userOrdersSlice', () => {
     });
 
     it('should handle wsConnectUserOrders', () => {
-      const stateWithError: TOrdersState = {
+      const stateWithError = {
         ...initialState,
         error: 'Some error',
-        status: 'pending',
+        status: 'pending' as const,
       };
       const result = userOrdersSlice.reducer(
         stateWithError,
@@ -101,10 +91,10 @@ describe('userOrdersSlice', () => {
     });
 
     it('should handle wsDisconnectUserOrders', () => {
-      const connectedState: TOrdersState = {
-        error: null,
+      const connectedState = {
+        ...initialState,
         orders: [mockOrder],
-        status: 'succeeded',
+        status: 'succeeded' as const,
         total: 100,
         totalToday: 10,
       };

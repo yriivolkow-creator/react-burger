@@ -1,4 +1,4 @@
-import { authSlice, clearAuthError, markAuthChecked } from './authSlice';
+import { authSlice, clearAuthError, initialState, markAuthChecked } from './authSlice';
 import {
   checkUserAuth,
   forgotPassword,
@@ -9,16 +9,7 @@ import {
   updateCurrentUser,
 } from './authThunks';
 
-import type { TAuthState } from '@utils/types';
-
 describe('authSlice', () => {
-  const initialState: TAuthState = {
-    error: null,
-    isChecked: false,
-    status: 'idle',
-    user: null,
-  };
-
   describe('initial state', () => {
     it('should return the initial state', () => {
       const result = authSlice.reducer(undefined, { type: 'unknown' });
@@ -28,10 +19,7 @@ describe('authSlice', () => {
 
   describe('reducers', () => {
     it('should handle clearAuthError', () => {
-      const stateWithError: TAuthState = {
-        ...initialState,
-        error: 'Some error',
-      };
+      const stateWithError = { ...initialState, error: 'Some error' };
       const result = authSlice.reducer(stateWithError, clearAuthError());
       expect(result.error).toBeNull();
     });
@@ -141,10 +129,10 @@ describe('authSlice', () => {
   });
 
   describe('extraReducers - logoutUser', () => {
-    const loggedInState: TAuthState = {
-      error: null,
+    const loggedInState = {
+      ...initialState,
       isChecked: true,
-      status: 'succeeded',
+      status: 'succeeded' as const,
       user: { email: 'test@test.com', name: 'Test User' },
     };
 
@@ -175,10 +163,10 @@ describe('authSlice', () => {
   });
 
   describe('extraReducers - updateCurrentUser', () => {
-    const loggedInState: TAuthState = {
-      error: null,
+    const loggedInState = {
+      ...initialState,
       isChecked: true,
-      status: 'succeeded',
+      status: 'succeeded' as const,
       user: { email: 'test@test.com', name: 'Test User' },
     };
 

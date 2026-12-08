@@ -1,4 +1,5 @@
 import {
+  initialState,
   onClose,
   onError,
   onMessage,
@@ -9,7 +10,7 @@ import {
   wsDisconnect,
 } from './ordersFeedSlice';
 
-import type { TOrder, TOrdersState, TOrdersResponse } from '@utils/types';
+import type { TOrder, TOrdersResponse } from '@utils/types';
 
 describe('ordersFeedSlice', () => {
   const mockOrder: TOrder = {
@@ -22,14 +23,6 @@ describe('ordersFeedSlice', () => {
     updatedAt: '2024-01-01T00:00:00.000Z',
   };
 
-  const initialState: TOrdersState = {
-    error: null,
-    orders: [],
-    status: 'idle',
-    total: 0,
-    totalToday: 0,
-  };
-
   describe('initial state', () => {
     it('should return the initial state', () => {
       const result = ordersFeedSlice.reducer(undefined, { type: 'unknown' });
@@ -39,19 +32,16 @@ describe('ordersFeedSlice', () => {
 
   describe('reducers', () => {
     it('should handle onOpen', () => {
-      const stateWithError: TOrdersState = {
-        ...initialState,
-        error: 'Some error',
-      };
+      const stateWithError = { ...initialState, error: 'Some error' };
       const result = ordersFeedSlice.reducer(stateWithError, onOpen());
       expect(result.error).toBeNull();
     });
 
     it('should handle onClose', () => {
-      const connectedState: TOrdersState = {
+      const connectedState = {
         ...initialState,
         orders: [mockOrder],
-        status: 'succeeded',
+        status: 'succeeded' as const,
         total: 100,
         totalToday: 10,
       };
@@ -87,10 +77,10 @@ describe('ordersFeedSlice', () => {
     });
 
     it('should handle wsConnect', () => {
-      const stateWithError: TOrdersState = {
+      const stateWithError = {
         ...initialState,
         error: 'Some error',
-        status: 'pending',
+        status: 'pending' as const,
       };
       const result = ordersFeedSlice.reducer(stateWithError, wsConnect('ws://test'));
       expect(result.status).toBe('succeeded');
@@ -98,10 +88,10 @@ describe('ordersFeedSlice', () => {
     });
 
     it('should handle wsDisconnect', () => {
-      const connectedState: TOrdersState = {
-        error: null,
+      const connectedState = {
+        ...initialState,
         orders: [mockOrder],
-        status: 'succeeded',
+        status: 'succeeded' as const,
         total: 100,
         totalToday: 10,
       };

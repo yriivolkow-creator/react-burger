@@ -1,10 +1,11 @@
 import {
   clearSelectedIngredient,
+  initialState,
   selectIngredient,
   selectedIngredientSlice,
 } from './selectedIngredientSlice';
 
-import type { TIngredient, TSelectedIngredientState } from '@utils/types';
+import type { TIngredient } from '@utils/types';
 
 describe('selectedIngredientSlice', () => {
   const mockIngredient: TIngredient = {
@@ -19,10 +20,6 @@ describe('selectedIngredientSlice', () => {
     price: 100,
     proteins: 30,
     type: 'bun',
-  };
-
-  const initialState: TSelectedIngredientState = {
-    ingredient: null,
   };
 
   describe('initial state', () => {
@@ -47,9 +44,7 @@ describe('selectedIngredientSlice', () => {
         _id: '2',
         name: 'Another Ingredient',
       };
-      const stateWithIngredient: TSelectedIngredientState = {
-        ingredient: mockIngredient,
-      };
+      const stateWithIngredient = { ...initialState, ingredient: mockIngredient };
       const result = selectedIngredientSlice.reducer(
         stateWithIngredient,
         selectIngredient(mockIngredient2)
@@ -60,9 +55,7 @@ describe('selectedIngredientSlice', () => {
 
   describe('clearSelectedIngredient', () => {
     it('should clear selected ingredient', () => {
-      const stateWithIngredient: TSelectedIngredientState = {
-        ingredient: mockIngredient,
-      };
+      const stateWithIngredient = { ...initialState, ingredient: mockIngredient };
       const result = selectedIngredientSlice.reducer(
         stateWithIngredient,
         clearSelectedIngredient()

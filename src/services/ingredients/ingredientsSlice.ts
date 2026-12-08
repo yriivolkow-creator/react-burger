@@ -9,7 +9,7 @@ export const ingredientsAdapter = createEntityAdapter<TIngredient, string>({
   selectId: (ingredient: TIngredient): string => ingredient._id,
 });
 
-const initialState: TIngredientsState = ingredientsAdapter.getInitialState({
+export const initialState: TIngredientsState = ingredientsAdapter.getInitialState({
   currentRequestId: null,
   error: null,
   status: 'idle',

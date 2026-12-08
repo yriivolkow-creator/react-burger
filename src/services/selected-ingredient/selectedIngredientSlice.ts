@@ -3,7 +3,7 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { RootState } from '@services/store';
 import type { TIngredient, TSelectedIngredientState } from '@utils/types';
 
-const initialState: TSelectedIngredientState = {
+export const initialState: TSelectedIngredientState = {
   ingredient: null,
 };
 

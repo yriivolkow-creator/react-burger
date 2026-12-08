@@ -13,7 +13,7 @@ import {
 import type { RootState } from '@services/store';
 import type { TAuthState } from '@utils/types';
 
-const initialState: TAuthState = {
+export const initialState: TAuthState = {
   error: null,
   isChecked: false,
   status: 'idle',

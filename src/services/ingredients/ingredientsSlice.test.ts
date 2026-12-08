@@ -1,7 +1,7 @@
-import { ingredientsAdapter, ingredientsSlice } from './ingredientsSlice';
+import { initialState, ingredientsAdapter, ingredientsSlice } from './ingredientsSlice';
 import { fetchIngredients } from './ingredientsThunks';
 
-import type { TIngredient, TIngredientsState } from '@utils/types';
+import type { TIngredient } from '@utils/types';
 
 describe('ingredientsSlice', () => {
   const mockIngredient: TIngredient = {
@@ -31,12 +31,6 @@ describe('ingredientsSlice', () => {
     proteins: 5,
     type: 'sauce',
   };
-
-  const initialState: TIngredientsState = ingredientsAdapter.getInitialState({
-    currentRequestId: null,
-    error: null,
-    status: 'idle',
-  });
 
   describe('initial state', () => {
     it('should return the initial state', () => {
