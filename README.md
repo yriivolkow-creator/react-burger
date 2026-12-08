@@ -1,5 +1,7 @@
 # Стартер на TypeScript для проекта Stellar Burger
 
+**Демо:** https://yriivolkow-creator.github.io/react-burger/
+
 ## TypeScript
 
 Проект написан на TypeScript. Все компоненты, хранилище

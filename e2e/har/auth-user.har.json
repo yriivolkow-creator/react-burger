@@ -1,0 +1,27 @@
+{
+  "log": {
+    "version": "1.2",
+    "creator": {
+      "name": "playwright",
+      "version": "1.0.0"
+    },
+    "entries": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://new-stellarburgers.education-services.ru/api/auth/user"
+        },
+        "response": {
+          "status": 200,
+          "headers": [
+            { "name": "Content-Type", "value": "application/json" }
+          ],
+          "content": {
+            "mimeType": "application/json",
+            "text": "{\"success\":true,\"user\":{\"email\":\"test@test.com\",\"name\":\"Test User\"}}"
+          }
+        }
+      }
+    ]
+  }
+}

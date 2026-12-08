@@ -3,7 +3,7 @@ import { createAction, createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import type { RootState } from '@services/store';
 import type { TOrder, TOrdersResponse, TOrdersState } from '@utils/types';
 
-const initialState: TOrdersState = {
+export const initialState: TOrdersState = {
   error: null,
   orders: [],
   status: 'idle',
